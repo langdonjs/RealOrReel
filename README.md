@@ -1,5 +1,7 @@
 # Real or Reel
 
+**Live:** https://real-or-reel-6yvcqd4a5-langdonjs-projects.vercel.app
+
 A free, no-login quiz that teaches people to detect AI-generated images and videos — built for the people who need it most.
 
 ## What it is
