@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary:    #2563EB;
+  --color-primary-dk: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --color-bg:         #F8FAFF;
+  --color-surface:    #FFFFFF;
+  --color-border:     #E4ECFC;
+  --color-muted:      #F1F5FD;
+  --color-fg:         #0F172A;
+  --color-fg-2:       #475569;
+  --color-fg-3:       #94A3B8;
+  --color-correct:    #16A34A;
+  --color-correct-bg: #F0FDF4;
+  --color-correct-bd: #BBF7D0;
+  --color-wrong:      #DC2626;
+  --color-wrong-bg:   #FEF2F2;
+  --color-wrong-bd:   #FECACA;
+  --color-rule-bg:    #EFF6FF;
+  --color-rule-bd:    #BFDBFE;
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  10px;
+  --shadow-sm:  0 1px 3px rgba(15,23,42,0.07), 0 1px 2px rgba(15,23,42,0.05);
+  --shadow-md:  0 4px 12px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.05);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Fade / slide-up entrance ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Correct pulse ────────────────────────────────────────── */
+@keyframes correctPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(22,163,74,0.35); }
+  70%  { box-shadow: 0 0 0 14px rgba(22,163,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); }
+}
+@keyframes wrongPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(220,38,38,0.35); }
+  70%  { box-shadow: 0 0 0 14px rgba(220,38,38,0); }
+  100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+}
+.pulse-correct { animation: correctPulse 0.55s ease-out; }
+.pulse-wrong   { animation: wrongPulse 0.55s ease-out; }
+
+/* ── Shared button base ───────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-dk);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--color-muted);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-fg-2);
+  border-radius: var(--radius-md);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-muted);
+  color: var(--color-fg);
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Progress bar ─────────────────────────────────────────── */
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 99px;
+  transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ── Difficulty badge ─────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+}
+.badge-easy   { background: #DCFCE7; color: #15803D; }
+.badge-medium { background: #FEF9C3; color: #A16207; }
+.badge-hard   { background: #FEE2E2; color: #B91C1C; }
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .pulse-correct, .pulse-wrong { animation: none; }
+  .progress-fill, .btn { transition: none; }
+}
